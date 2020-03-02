@@ -2,13 +2,19 @@
 
 The concept of backup paths is used in several domains: IP-FRR, TI-LFA, MPLS-FRR, etc. A backup path operates differently from an ECMP (or UCMP) path, in that the backup path is not used until some change in the preferred or primary path activates it. The exact details of "triggers" and "activation" are likely to be OS- and/or dataplane-dependent. The goal of this initial work is to offer these features:
 
-1. a list of nexthops can have an associated list of backup nexthops. an individual nexthop can refer to a backup nexthop in that list.
+1. IP routes and MPLS LSPs will support backup paths.
+
+1. a list of nexthops can have an associated list of backup nexthops. an individual nexthop can refer to a backup nexthop in that list. an LSP can have a list of backup NHLFEs, and a primary NHLFE can refer to a backup in that list.
 
 1. the nexthop structs
 
    1. the existing nhg_hash_entry struct is extended to include a backup nexthop list.
 
    1. the existing nexthop struct is extended to include a backup index into such a list
+
+   1. the LSP struct is extended to include a backup NHLFE list
+
+   1. the NHLFE is extended to include an optional index into the backup list
 
 1. daemons who send routes to zebra via zapi can include a list of backup nexthops, and can include an optional backup index with each primary or active nexthop.
 

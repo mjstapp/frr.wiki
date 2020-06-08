@@ -18,7 +18,7 @@ The concept of backup paths is used in several domains: IP-FRR, TI-LFA, MPLS-FRR
 
 1. daemons who send routes to zebra via zapi can include a list of backup nexthops, and can include an optional backup index with each primary or active nexthop.
 
-1. zebra's internal processing of nexthops and the nhg_hash_entry struct are extended to support backups. zebra's hash-entry computation includes the backup information if it's present. backup nexthops are resolved and checked for viability (ACTIVE or "installable" status) just as primary nexthops are.
+1. zebra's internal processing of nexthops and the nhg_hash_entry struct are extended to support backups. zebra's hash-entry computation includes the backup information if it's present. backup nexthops are resolved and checked for viability (ACTIVE or "installable" status) just as primary nexthops are. backup nexthops are included in nexthop-tracking processing also.
 
 1. the zebra dataplane framework captures backup information if it's present, and makes that info available for installation if the actual forwarding plane supports backups.
 
